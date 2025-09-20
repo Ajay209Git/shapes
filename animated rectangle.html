@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Gradient Border</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: transparent; /* OBS overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .neon-frame {
+    position: relative;
+    width: 800px;
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.2); /* semi-transparent inside */
+    box-shadow: 0 0 30px rgba(0,255,255,0.3);
+  }
+
+  /* Animated border overlay */
+  .neon-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 4px;
+    background: linear-gradient(270deg, #00f0ff, #ff00f7, #00ff90, #00f0ff);
+    background-size: 800% 800%;
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    animation: gradientMove 6s linear infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Optional glow effect */
+  .neon-frame-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00f7, 0 0 60px #00ff90;
+    pointer-events: none;
+    animation: glowPulse 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowPulse {
+    0% { box-shadow: 0 0 20px #00f0ff,0 0 40px #ff00f7,0 0 60px #00ff90; }
+    50% { box-shadow: 0 0 40px #00f0ff,0 0 60px #ff00f7,0 0 80px #00ff90; }
+    100% { box-shadow: 0 0 20px #00f0ff,0 0 40px #ff00f7,0 0 60px #00ff90; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="neon-frame">
+  <div class="neon-frame-glow"></div>
+</div>
+
+</body>
+</html>
